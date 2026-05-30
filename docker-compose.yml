@@ -1,0 +1,19 @@
+#version: '3.8'
+
+services:
+  db:
+#    image: pgvector/pgvector:pg17
+    image: pgvector/pgvector:0.8.2-pg18-trixie
+    container_name: rag-pgvector
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: langchain
+      POSTGRES_PASSWORD: mysecretpassword
+      POSTGRES_DB: rag_db
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: always
+
+volumes:
+  pgdata:
